@@ -1377,19 +1377,20 @@ function toggleNotif() {
 
 function resetProgress() {
     Swal.fire({
-        title: 'Ishonchingiz komilmi?',
-        text: 'Barcha progress o\'chib ketadi (daraja testi natijasi saqlanadi).',
+        title: 'Boshidan boshlaysizmi?',
+        text: "Barcha progress va daraja testi natijasi o'chadi. Ilova yangidan ochilgandek daraja testini qayta topshirasiz.",
         icon: 'warning',
         background: '#111118', color: '#fff',
         showCancelButton: true,
-        confirmButtonText: 'Ha, o\'chirish',
+        confirmButtonText: 'Ha, boshidan boshlash',
         cancelButtonText: 'Bekor qilish',
         confirmButtonColor: '#ff4455'
     }).then(result => {
         if (result.isConfirmed) {
-            const { name, level, placement, notifications } = userData;
-            localStorage.removeItem('vocabMasterData');
-            userData = Object.assign(DEFAULT_USER(), { name, level, placement, notifications });
+            // Faqat ism va eslatma sozlamasi saqlanadi; daraja, test natijasi, darslar, XP, streak — hammasi tozalanadi
+            const { name, notifications } = userData;
+            try { localStorage.removeItem('vocabMasterData'); } catch (e) { /* ruxsat yo'q bo'lsa ham davom etamiz */ }
+            userData = Object.assign(DEFAULT_USER(), { name, notifications });
             saveData();
             location.reload();
         }
